@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Fixture — Flaky Test Demo</title>
+</head>
+<body>
+  <h1>Dynamic page</h1>
+  <p id="status" data-testid="status">Ready</p>
+  <button id="load-btn" data-testid="load-button">Load message</button>
+  <div id="result"></div>
+
+  <script>
+    // Simulates a slow async UI: the message only appears after a delay.
+    // A test that checks immediately (or sleeps a fixed short time) is flaky.
+    document.getElementById('load-btn').addEventListener('click', function () {
+      var status = document.getElementById('status');
+      status.textContent = 'Loading...';
+      setTimeout(function () {
+        status.textContent = 'Done';
+        var msg = document.createElement('p');
+        msg.id = 'message';
+        msg.setAttribute('data-testid', 'message');
+        msg.textContent = 'Loaded successfully';
+        document.getElementById('result').appendChild(msg);
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
