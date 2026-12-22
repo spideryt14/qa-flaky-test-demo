@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Flaky Test Demo Suite">
+    <test name="Flaky fixes">
+        <classes>
+            <class name="com.mosharof.flaky.tests.FlakyFixesTest"/>
+            <class name="com.mosharof.flaky.tests.RetryDemoTest"/>
+        </classes>
+    </test>
+</suite>
